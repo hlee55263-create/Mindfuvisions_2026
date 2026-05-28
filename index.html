@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mindful Visions | Elaiza Silva</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#ffffff;
+    overflow-x:hidden;
+    color:#333;
+}
+
+
+
+.navbar{
+    width:100%;
+    height:75px;
+    background:#6d28d9;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+    box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+
+.left-nav{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.menu-btn{
+    color:white;
+    font-size:32px;
+    cursor:pointer;
+    transition:.3s;
+    user-select:none;
+}
+
+.menu-btn:hover{
+    transform:scale(1.1);
+}
+
+.logo{
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+
+
+.search-container{
+    display:flex;
+    align-items:center;
+    position:relative;
+}
+
+.search-input{
+    width:0;
+    opacity:0;
+
+    padding:10px 0;
+
+    border:none;
+    outline:none;
+
+    border-radius:30px;
+
+    transition:.4s;
+
+    font-size:14px;
+}
+
+.search-container.active .search-input{
+    width:230px;
+    opacity:1;
+    padding:10px 15px;
+}
+
+.search-btn{
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    margin-left:10px;
+    user-select:none;
+}
+
+.search-results{
+    position:absolute;
+    top:60px;
+    right:0;
+
+    width:260px;
+    max-height:250px;
+
+    overflow-y:auto;
+
+    background:white;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+    display:none;
+
+    z-index:3000;
+}
+
+.search-results.active{
+    display:block;
+}
+
+.search-item{
+    padding:14px 18px;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+    transition:.3s;
+    font-size:14px;
+}
+
+.search-item:hover{
+    background:#f3e8ff;
+}
+
+.search-item:last-child{
+    border-bottom:none;
+}
+
+.no-results{
+    padding:15px;
+    text-align:center;
+    color:#777;
+}
+
+
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-320px;
+
+    width:320px;
+    height:100vh;
+
+    background:#6d28d9;
+
+    z-index:2000;
+
+    padding-top:100px;
+
+    transition:.5s;
+
+    overflow-y:auto;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.close-btn{
+    position:absolute;
+    top:20px;
+    left:25px;
+
+    color:white;
+    font-size:35px;
+    cursor:pointer;
+    user-select:none;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0 40px;
+}
+
+.sidebar ul li{
+    margin:30px 0;
+}
+
+.sidebar ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    transition:.3s;
+    cursor:pointer;
+    display:inline-block;
+}
+
+.sidebar ul li a:hover{
+    padding-left:12px;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+
+
+.hero{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:140px 20px 100px;
+
+    background:
+    linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,.65)),
+    url('photo1.jpg');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:8vw;
+    color:#6d28d9;
+    font-weight:600;
+    line-height:1;
+}
+
+.hero p{
+    margin-top:25px;
+    max-width:800px;
+
+    color:#5b21b6;
+    line-height:1.9;
+    font-size:17px;
+}
+
+.hero-btn{
+    margin-top:40px;
+
+    padding:14px 35px;
+
+    border:none;
+    border-radius:40px;
+
+    background:#6d28d9;
+    color:white;
+
+    font-size:16px;
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-5px);
+    background:#5b21b6;
+}
+
+.section{
+    width:100%;
+    padding:120px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:70px;
+    font-family:'Cormorant Garamond',serif;
+    color:#6d28d9;
+
+    margin-bottom:70px;
+}
+
+
+.about-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:70px;
+
+    flex-wrap:wrap;
+}
+
+.polaroid-big{
+    width:390px;
+
+    background:white;
+
+    padding:18px 18px 90px;
+
+    position:relative;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.18);
+
+    transform:rotate(-3deg);
+
+    transition:.5s;
+}
+
+.polaroid-big:hover{
+    transform:rotate(0deg) scale(1.03);
+}
+
+.polaroid-big img{
+    width:100%;
+    height:450px;
+
+    object-fit:cover;
+    cursor:pointer;
+}
+
+.polaroid-small{
+    width:240px;
+
+    background:white;
+
+    padding:14px 14px 70px;
+
+    position:relative;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+    transform:rotate(4deg);
+
+    margin-top:40px;
+
+    transition:.5s;
+}
+
+.polaroid-small:hover{
+    transform:rotate(0deg) scale(1.03);
+}
+
+.polaroid-small img{
+    width:100%;
+    height:260px;
+
+    object-fit:cover;
+    cursor:pointer;
+}
+
+.polaroid-name{
+    position:absolute;
+    bottom:18px;
+    left:0;
+
+    width:100%;
+
+    text-align:center;
+
+    font-family:'Pacifico',cursive;
+    font-size:40px;
+
+    color:#6d28d9;
+}
+
+.polaroid-small .polaroid-name{
+    font-size:28px;
+}
+
+.tape{
+    width:90px;
+    height:30px;
+
+    background:rgba(109,40,217,.65);
+
+    position:absolute;
+}
+
+.tape-left{
+    top:-12px;
+    left:-10px;
+    transform:rotate(-30deg);
+}
+
+.tape-right{
+    top:-12px;
+    right:-10px;
+    transform:rotate(30deg);
+}
+
+.about-text{
+    flex:1;
+    min-width:320px;
+}
+
+.about-text h2{
+    color:#6d28d9;
+    margin-bottom:20px;
+    font-size:40px;
+}
+
+.about-text p{
+    line-height:2;
+    margin-bottom:20px;
+}
+
+.education-card{
+    background:#faf5ff;
+
+    border-left:6px solid #6d28d9;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    margin-top:30px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+.education-card h3{
+    color:#6d28d9;
+    margin-bottom:15px;
+}
+
+
+.dream-card{
+    background:white;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    line-height:2;
+
+    margin-bottom:40px;
+}
+
+.tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.tip-box{
+    background:white;
+
+    border-radius:25px;
+
+    padding:30px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.4s;
+}
+
+.tip-box:hover{
+    transform:translateY(-10px);
+}
+
+.tip-box h3{
+    color:#6d28d9;
+    margin-bottom:15px;
+}
+
+/* REVIEWER */
+
+.reviewer-container{
+    margin-top:70px;
+}
+
+.reviewer-box{
+    background:#faf5ff;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    margin-bottom:35px;
+
+    border:2px solid #ede9fe;
+
+    transition:.4s;
+}
+
+.reviewer-box:hover{
+    transform:translateY(-8px);
+}
+
+.reviewer-box h2{
+    color:#6d28d9;
+    margin-bottom:20px;
+}
+
+.reviewer-box h3{
+    color:#5b21b6;
+    margin-top:25px;
+    margin-bottom:10px;
+}
+
+.reviewer-box p,
+.reviewer-box li{
+    line-height:1.9;
+}
+
+.reviewer-box ul{
+    padding-left:20px;
+}
+
+
+
+.pdf-box{
+    margin-top:35px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.pdf-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 28px;
+    background:#6d28d9;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    transition:.4s;
+}
+
+.pdf-btn:hover{
+    background:#5b21b6;
+    transform:translateY(-5px);
+}
+
+.pdf-viewer{
+    width:100%;
+    height:700px;
+    border:none;
+    margin-top:30px;
+    border-radius:20px;
+}
+
+
+
+.footer{
+    background:#6d28d9;
+    color:white;
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+
+
+.lightbox{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    z-index:3000;
+}
+
+.lightbox.active{
+    display:flex;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:90vh;
+
+    border-radius:15px;
+}
+
+.close-lightbox{
+    position:absolute;
+    top:30px;
+    right:40px;
+
+    color:white;
+    font-size:45px;
+    cursor:pointer;
+    user-select:none;
+}
+
+
+@media(max-width:900px){
+
+    .hero h1{
+        font-size:15vw;
+    }
+
+    .section-title{
+        font-size:55px;
+    }
+
+    .pdf-viewer{
+        height:500px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .navbar{
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:16px;
+    }
+
+    .hero h1{
+        font-size:18vw;
+    }
+
+    .section-title{
+        font-size:42px;
+    }
+
+    .search-container.active .search-input{
+        width:150px;
+    }
+
+    .polaroid-big,
+    .polaroid-small{
+        width:95%;
+    }
+
+    .polaroid-big img{
+        height:330px;
+    }
+
+    .polaroid-small img{
+        height:260px;
+    }
+
+    .pdf-viewer{
+        height:400px;
+    }
+
+    .sidebar{
+        width:100%;
+        left:-100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="navbar">
+
+    <div class="left-nav">
+
+        <div class="menu-btn" onclick="openMenu()">☰</div>
+
+        <div class="logo">
+            Mindful Visions
+        </div>
+
+    </div>
+
+    <div class="search-container" id="searchContainer">
+
+        <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search..."
+        onkeyup="performSearch()">
+
+        <div class="search-btn" onclick="toggleSearch()">⌕</div>
+
+        <div class="search-results" id="searchResults"></div>
+
+    </div>
+
+</div>
+
+
+
+<div class="sidebar" id="sidebar">
+
+    <div class="close-btn" onclick="closeMenu()">✕</div>
+
+    <ul>
+
+        <li>
+            <a onclick="showPage('homePage')">Home</a>
+        </li>
+
+        <li>
+            <a onclick="showPage('aboutPage')">About Me</a>
+        </li>
+
+        <li>
+            <a onclick="showPage('dreamPage')">Dream. Believe. Achieve</a>
+        </li>
+
+        <li>
+            <a onclick="showPage('tipsPage')">Study Tips</a>
+        </li>
+
+        <li>
+            <a onclick="showPage('reviewerPage')">
+                Industrial / Organizational Psychology Reviewer
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<div class="page active" id="homePage">
+
+<section class="hero">
+
+    <h1>Mindful Visions</h1>
+
+    <p>
+        A personal space where learning, dreams, growth, and inspiration come together.
+        From Psychology lessons and reviewers to meaningful reflections and aspirations,
+        this journey is built with passion, purpose, and determination.
+    </p>
+
+    <button class="hero-btn" onclick="showPage('aboutPage')">
+        Explore Journey
+    </button>
+
+</section>
+
+</div>
+
+
+<div class="page" id="aboutPage">
+
+<section class="section">
+
+    <h1 class="section-title">
+        My Journey: Dreams & Learning
+    </h1>
+
+    <div class="about-wrapper">
+
+        <div style="display:flex; gap:25px; flex-wrap:wrap; justify-content:center; align-items:flex-start;">
+
+            <div class="polaroid-big">
+
+                <div class="tape tape-left"></div>
+                <div class="tape tape-right"></div>
+
+                <img
+                src="picture ko.JPG"
+                alt="Elaiza"
+                onclick="openLightbox(this.src)">
+
+                <div class="polaroid-name">
+                    Elaiza Silva
+                </div>
+
+            </div>
+
+            <div class="polaroid-small">
+
+                <div class="tape tape-left"></div>
+                <div class="tape tape-right"></div>
+
+                <img
+                src="att.R14ZmZfkwKv5ApsNbMNXIMhxKDs5z6EnW__cyzV0kJo.jpg"
+                alt="Baby Elaiza"
+                onclick="openLightbox(this.src)">
+
+                <div class="polaroid-name">
+                    Childhood
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="about-text">
+
+            <h2>
+                About Me
+            </h2>
+
+            <p>
+                Elaiza, 21, a third-year Psychology student at
+                Our Lady of Fatima University.
+                While continuously discovering her path and aspirations,
+                she remains passionate about learning,
+                self-growth, and becoming the best version of herself.
+            </p>
+
+            <p>
+                She is known for being cheerful, kind,
+                and determined, bringing positivity
+                and warmth to the people around her.
+            </p>
+
+            <div class="education-card">
+
+                <h3>Educational Attainment</h3>
+
+                <p>
+                    <b>Tertiary Education</b><br>
+                    Our Lady of Fatima University<br>
+                    Bachelor of Science in Psychology
+                </p>
+
+                <br>
+
+                <p>
+                    <b>Secondary Education</b><br>
+                    Cabanatuan City Senior High School
+                </p>
+
+                <br>
+
+                <p>
+                    <b>Primary Education</b><br>
+                    Nueva Ecija High School
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<div class="page" id="dreamPage">
+
+<section class="section">
+
+    <h1 class="section-title">
+        Dream. Believe. Achieve
+    </h1>
+
+    <div class="dream-card">
+
+        <p>
+            Let’s be honest — being a Psychology student is not always easy.
+            There are days filled with deadlines, long readings, case studies,
+            and countless concepts to understand.
+        </p>
+
+        <br>
+
+        <p>
+            This space was created not only to support learning but also to inspire
+            future psychologists to keep moving forward.
+        </p>
+
+        <br>
+
+        <p>
+            Psychology is more than studying theories and behaviors —
+            it is about understanding people, showing empathy,
+            and continuously growing as individuals.
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<div class="page" id="tipsPage">
+
+<section class="section">
+
+    <h1 class="section-title">
+        Study Tips
+    </h1>
+
+
+
+    <div class="dream-card">
+
+        <p>
+            Studying Psychology can feel overwhelming at times.
+            With theories, concepts, research, and understanding human behavior,
+            there is always something new to learn.
+            Here are some study tips that can make learning more manageable and effective:
+        </p>
+
+    </div>
+
+
+
+    <div class="tips-grid">
+
+        <div class="tip-box">
+
+            <h3>
+                Take Organized Notes
+            </h3>
+
+            <p>
+                Write down key concepts, definitions,
+                and important ideas. Highlight main points
+                and summarize lessons using your own words
+                for better understanding.
+            </p>
+
+        </div>
+
+        <div class="tip-box">
+
+            <h3>
+                Understand, Don’t Just Memorize
+            </h3>
+
+            <p>
+                Psychology focuses on understanding human behavior
+                and mental processes. Instead of memorizing theories alone,
+                connect them to real-life situations and examples.
+            </p>
+
+        </div>
+
+        <div class="tip-box">
+
+            <h3>
+                Use Visual Learning Materials
+            </h3>
+
+            <p>
+                Mind maps, diagrams, flashcards,
+                and reviewers can help simplify complex topics
+                and make information easier to remember.
+            </p>
+
+        </div>
+
+        <div class="tip-box">
+
+            <h3>
+                Practice Active Recall
+            </h3>
+
+            <p>
+                Test yourself without looking at your notes.
+                Asking questions and answering from memory
+                helps strengthen learning.
+            </p>
+
+        </div>
+
+        <div class="tip-box">
+
+            <h3>
+                Manage Your Study Time
+            </h3>
+
+            <p>
+                Create a study schedule and avoid cramming.
+                Studying in shorter, consistent sessions
+                can improve focus and retention.
+            </p>
+
+        </div>
+
+        <div class="tip-box">
+
+            <h3>
+                Take Breaks and Care for Yourself
+            </h3>
+
+            <p>
+                Rest is important too. Sleep, eat properly,
+                and give yourself time to relax because
+                a healthy mind learns better.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="dream-card" style="margin-top:50px;">
+
+        <p>
+            <b>Remember:</b>
+            Studying is not about being perfect;
+            it is about making progress every day.
+            Dream big, believe in yourself,
+            and achieve your goals one step at a time.
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<div class="page" id="reviewerPage">
+
+<section class="section">
+
+    <h1 class="section-title">
+        Industrial / Organizational Psychology Reviewer
+    </h1>
+
+    <div class="reviewer-container">
+
+
+
+        <div class="reviewer-box">
+
+            <h2>Organizational Theories</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Organizational theories explain how organizations function,
+                how employees behave, and how management can improve
+                effectiveness and productivity.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Studies organizational behavior</li>
+                <li>Focuses on productivity and efficiency</li>
+                <li>Helps managers make decisions</li>
+                <li>Explains relationships within organizations</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>A school assigning teachers to different departments</li>
+                <li>A company creating HR, Finance, and Marketing divisions</li>
+            </ul>
+
+        </div>
+
+
+
+        <div class="reviewer-box">
+
+            <h2>Classical Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Classical theory views organizations as machines designed
+                to maximize productivity and efficiency through structure and rules.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Formal organizational structure</li>
+                <li>Division of labor</li>
+                <li>Hierarchical authority</li>
+                <li>Focus on productivity</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Fast-food chains assigning specific tasks to employees</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Scientific Management (Frederick Taylor)</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Taylor believed that every job has one best method for completion
+                and that scientific methods increase worker productivity.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Time and motion studies</li>
+                <li>Scientific selection of workers</li>
+                <li>Employee training</li>
+                <li>Work standardization</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Assembly-line workers following exact procedures to produce products faster</li>
+            </ul>
+
+        </div>
+
+
+
+        <div class="reviewer-box">
+
+            <h2>Bureaucracy (Max Weber)</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Bureaucracy focuses on creating efficiency through hierarchy,
+                formal rules, and clearly defined roles.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Formal authority system</li>
+                <li>Rules and regulations</li>
+                <li>Merit-based hiring</li>
+                <li>Written documentation</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Government agencies requiring forms and official procedures</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Administrative Management (Henri Fayol)</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Fayol focused on management functions that help organizations operate efficiently.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Planning</li>
+                <li>Organizing</li>
+                <li>Directing</li>
+                <li>Coordinating</li>
+                <li>Controlling</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Hospital managers assigning schedules and responsibilities</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Structural Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Organizations develop structures to adapt and function effectively
+                within their environment.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Operating core</li>
+                <li>Strategic apex</li>
+                <li>Middle line</li>
+                <li>Support staff</li>
+                <li>Organizational ideology</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Company executives creating plans while employees perform operational tasks</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Neoclassical Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Neoclassical theory recognizes that employees have emotional and social needs
+                that influence productivity.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Human-centered approach</li>
+                <li>Informal relationships matter</li>
+                <li>Employee participation</li>
+                <li>Focus on morale</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Companies asking workers for feedback before making changes</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Hawthorne Studies (Elton Mayo)</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Employees become more productive when they receive attention and feel valued.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Social interaction affects productivity</li>
+                <li>Employee attention matters</li>
+                <li>Motivation influences work performance</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Workers improving performance because managers regularly check on them</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Theory X</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Managers assume employees dislike work and require strict supervision.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Employees avoid responsibility</li>
+                <li>Employees require control</li>
+                <li>Authoritarian leadership style</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Managers closely monitoring employees every minute</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Theory Y</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Managers believe employees are responsible and capable of self-direction.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Employee participation</li>
+                <li>Trust and autonomy</li>
+                <li>Growth opportunities</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Allowing workers to decide how they complete projects</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Motivation</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Motivation refers to internal and external forces
+                that influence employee behavior and performance.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Direction</li>
+                <li>Intensity</li>
+                <li>Persistence</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Students studying hard to achieve good grades</li>
+            </ul>
+
+        </div>
+
+
+
+        <div class="reviewer-box">
+
+            <h2>Intrinsic Motivation</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Employees work because they enjoy the work itself.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Personal enjoyment</li>
+                <li>Internal satisfaction</li>
+                <li>Self-growth</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>A psychologist enjoying counseling sessions</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Extrinsic Motivation</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Employees work because of rewards or consequences.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Salary</li>
+                <li>Bonuses</li>
+                <li>Recognition</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Employees working overtime for extra pay</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Maslow's Hierarchy of Needs</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                People are motivated by different needs arranged
+                from basic to advanced levels.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Physiological needs</li>
+                <li>Safety needs</li>
+                <li>Social needs</li>
+                <li>Esteem needs</li>
+                <li>Self-actualization</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Employees first seek salary and security before career growth</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>ERG Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                People may pursue multiple needs simultaneously.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Existence needs</li>
+                <li>Relatedness needs</li>
+                <li>Growth needs</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Employees wanting both friendships and promotions</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Herzberg Two-Factor Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Job satisfaction and dissatisfaction come from different factors.
+            </p>
+
+            <h3>Motivators</h3>
+
+            <ul>
+                <li>Achievement</li>
+                <li>Recognition</li>
+                <li>Advancement</li>
+            </ul>
+
+            <h3>Hygiene Factors</h3>
+
+            <ul>
+                <li>Salary</li>
+                <li>Working conditions</li>
+                <li>Company policies</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>A good salary reduces dissatisfaction but recognition increases satisfaction</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>McClelland Achievement Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Employees differ according to dominant motivational needs.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Need for achievement</li>
+                <li>Need for affiliation</li>
+                <li>Need for power</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Team leaders motivated by influence and responsibility</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Goal Setting Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Specific and challenging goals increase motivation.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Specific goals</li>
+                <li>Challenging goals</li>
+                <li>Commitment</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Setting a target of selling 100 products this month</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Expectancy Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Employees become motivated when they believe effort will lead to rewards.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Expectancy</li>
+                <li>Instrumentality</li>
+                <li>Valence</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Employees working hard because they believe good performance leads to promotion</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Equity Theory</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Employees compare their efforts and rewards with others.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Inputs</li>
+                <li>Outputs</li>
+                <li>Fairness perception</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Employees feeling unfairly treated when coworkers receive higher salaries</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Leadership</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Leadership involves influencing and motivating others toward goals.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Influence</li>
+                <li>Communication</li>
+                <li>Motivation</li>
+                <li>Decision-making</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Team leaders guiding members toward objectives</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Person-Oriented Leadership</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Focuses on employee welfare and relationships.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Supportive behavior</li>
+                <li>Employee concern</li>
+                <li>Democratic approach</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Managers checking employee well-being</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Task-Oriented Leadership</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Focuses on achieving organizational goals.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Goal setting</li>
+                <li>Performance monitoring</li>
+                <li>Structure</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Supervisors emphasizing deadlines</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Transformational Leadership</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Leaders inspire people through vision and motivation.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Charisma</li>
+                <li>Inspiration</li>
+                <li>Individual consideration</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Leaders motivating employees during organizational changes</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Organizational Structure</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Organizational structure determines relationships,
+                authority, and communication patterns.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Chain of command</li>
+                <li>Span of control</li>
+                <li>Formalization</li>
+                <li>Centralization</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Schools with principals, coordinators, and teachers</li>
+            </ul>
+
+        </div>
+
+        <div class="reviewer-box">
+
+            <h2>Organizational Development</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Organizational development involves planned efforts
+                to improve effectiveness.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Organization-wide change</li>
+                <li>Long-term process</li>
+                <li>Behavioral science approach</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Company-wide training programs</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Power and Politics</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Power refers to influencing others,
+                while politics refers to actions used to gain power.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Reward power</li>
+                <li>Coercive power</li>
+                <li>Legitimate power</li>
+                <li>Expert power</li>
+                <li>Referent power</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>A supervisor rewarding high-performing employees</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Communication</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Communication transfers information within organizations.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Horizontal communication</li>
+                <li>Downward communication</li>
+                <li>Upward communication</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Managers giving instructions to employees</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Organizational Commitment</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Organizational commitment refers to an employee's
+                attachment to the organization.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Affective commitment</li>
+                <li>Continuance commitment</li>
+                <li>Normative commitment</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Employees staying because they love the company</li>
+            </ul>
+
+        </div>
+
+
+        <div class="reviewer-box">
+
+            <h2>Perceptual Effects</h2>
+
+            <h3>Summary</h3>
+
+            <p>
+                Perceptions influence judgments and decisions.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Halo effect</li>
+                <li>Primacy effect</li>
+                <li>Recency effect</li>
+                <li>False consensus effect</li>
+            </ul>
+
+            <h3>Examples</h3>
+
+            <ul>
+                <li>Assuming a friendly employee is automatically hardworking</li>
+            </ul>
+
+        </div>
+
+       
+
+        <div class="pdf-box">
+
+            <h2 style="color:#6d28d9;">
+                INDUSTRIAL / ORGANIZATIONAL PSYCHOLOGY FINALS REVIEWER
+            </h2>
+
+            <p style="margin-top:20px; line-height:2;">
+
+                <b>Find the WORD Document here:</b>
+
+                <a
+                href="TOS_Outline_IndusPsych_Final.pdf"
+                target="_blank"
+                style="
+                color:#6d28d9;
+                font-weight:600;
+                text-decoration:none;
+                ">
+
+                    Open Reviewer PDF
+
+                </a>
+
+            </p>
+
+            <p style="margin-top:25px; line-height:2;">
+
+                This reviewer is designed to help students understand
+                important concepts in Industrial and Organizational Psychology.
+                It contains key topics such as workplace behavior,
+                leadership, motivation, organizational culture,
+                job satisfaction, employee performance,
+                and other essential concepts that can strengthen understanding
+                and improve learning.
+
+            </p>
+
+            <p style="margin-top:20px; line-height:2;">
+
+                Everything is organized to make studying easier,
+                clearer, and more manageable for students
+                preparing for their final examination.
+
+            </p>
+
+
+    </div>
+
+</section>
+
+</div>
+
+<footer class="footer">
+
+    <h3>
+        MY JOURNEY: DREAMS AND LEARNING
+    </h3>
+
+    <p>
+        Elaiza C. Silva | BSPSYCH 3YB-1
+    </p>
+
+</footer>
+
+
+
+<div class="lightbox" id="lightbox">
+
+    <span class="close-lightbox" onclick="closeLightbox()">✕</span>
+
+    <img id="lightbox-img" src="" alt="Preview">
+
+</div>
+
+
+<script>
+
+
+
+function openMenu(){
+
+    document
+    .getElementById("sidebar")
+    .classList.add("active");
+
+}
+
+function closeMenu(){
+
+    document
+    .getElementById("sidebar")
+    .classList.remove("active");
+
+}
+
+
+function showPage(pageId){
+
+    let pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage =
+    document.getElementById(pageId);
+
+    if(selectedPage){
+
+        selectedPage.classList.add("active");
+
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    closeMenu();
+
+}
+
+
+function toggleSearch(){
+
+    const container =
+    document.getElementById("searchContainer");
+
+    container.classList.toggle("active");
+
+    if(container.classList.contains("active")){
+
+        document
+        .getElementById("searchInput")
+        .focus();
+
+    }
+
+}
+
+const searchData = [
+
+{
+    keyword:"home",
+    page:"homePage"
+},
+
+{
+    keyword:"about",
+    page:"aboutPage"
+},
+
+{
+    keyword:"elaiza",
+    page:"aboutPage"
+},
+
+{
+    keyword:"dream",
+    page:"dreamPage"
+},
+
+{
+    keyword:"study tips",
+    page:"tipsPage"
+},
+
+{
+    keyword:"tips",
+    page:"tipsPage"
+},
+
+{
+    keyword:"reviewer",
+    page:"reviewerPage"
+},
+
+{
+    keyword:"industrial psychology",
+    page:"reviewerPage"
+},
+
+{
+    keyword:"organizational theories",
+    page:"reviewerPage"
+},
+
+{
+    keyword:"motivation",
+    page:"reviewerPage"
+},
+
+{
+    keyword:"leadership",
+    page:"reviewerPage"
+},
+
+{
+    keyword:"pdf",
+    page:"reviewerPage"
+}
+
+];
+
+function performSearch(){
+
+    const input =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    const resultsBox =
+    document.getElementById("searchResults");
+
+    resultsBox.innerHTML = "";
+
+    if(input.trim() === ""){
+
+        resultsBox.classList.remove("active");
+        return;
+
+    }
+
+    let filtered = searchData.filter(item =>
+        item.keyword.toLowerCase().includes(input)
+    );
+
+    if(filtered.length > 0){
+
+        resultsBox.classList.add("active");
+
+        filtered.forEach(item => {
+
+            let div = document.createElement("div");
+
+            div.classList.add("search-item");
+
+            div.innerText = item.keyword;
+
+            div.onclick = function(){
+
+                showPage(item.page);
+
+                resultsBox.classList.remove("active");
+
+                document
+                .getElementById("searchInput")
+                .value = "";
+
+            };
+
+            resultsBox.appendChild(div);
+
+        });
+
+    } else {
+
+        resultsBox.classList.add("active");
+
+        resultsBox.innerHTML =
+        "<div class='no-results'>No results found</div>";
+
+    }
+
+}
+
+
+function openLightbox(src){
+
+    document
+    .getElementById("lightbox")
+    .classList.add("active");
+
+    document
+    .getElementById("lightbox-img")
+    .src = src;
+
+}
+
+function closeLightbox(){
+
+    document
+    .getElementById("lightbox")
+    .classList.remove("active");
+
+}
+
+
+document
+.getElementById("lightbox")
+.addEventListener("click", function(e){
+
+    if(e.target.id === "lightbox"){
+
+        closeLightbox();
+
+    }
+
+});
+
+
+
+document.addEventListener("click", function(e){
+
+    const searchContainer =
+    document.getElementById("searchContainer");
+
+    const results =
+    document.getElementById("searchResults");
+
+    if(!searchContainer.contains(e.target)){
+
+        results.classList.remove("active");
+
+    }
+
+});
+
+
+
+document.addEventListener("keydown", function(e){
+
+    if(e.key === "Escape"){
+
+        closeLightbox();
+        closeMenu();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
